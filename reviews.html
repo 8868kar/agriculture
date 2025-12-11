@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    /* Review Section */
+    .review-section {
+      padding: 40px 60px;
+      text-align: center;
+    }
+
+    .review-section h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .review-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      color: #2d7a2d;
+    }
+
+    .card p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .email {
+      font-size: 13px;
+      color: #0073e6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Review Section -->
+  <section class="review-section">
+    <h1>What Agriculturists Say</h1>
+    <div class="review-container">
+      
+      <div class="card">
+        <img src="https://media.istockphoto.com/id/990892396/photo/indian-farmer-holding-crop-plant-in-his-wheat-field.jpg?s=1024x1024&w=is&k=20&c=PiH9WrlCh6P8PrJFOwzP5HEw9D_bg18eddCft0QpSUE=" alt="Radhika">
+        <h3>Om pal singh</h3>
+        <p>Location: Hyderabad, India</p>
+        <p>Specialization: Crop Management</p>
+        <p>Experience: 10 years</p>
+        <p class="email">agri1@example.com</p>
+      </div>
+
+      <div class="card">
+        <img src="https://images.pexels.com/photos/2321837/pexels-photo-2321837.jpeg?_gl=1*10od0ur*_ga*Mjc4MDA4MjA1LjE3NTk0NjU2MzE.*_ga_8JE65Q40S6*czE3NTk0NjU2MzEkbzEkZzEkdDE3NTk0NjU3MDAkajU5JGwwJGgw" alt="Rohan">
+        <h3>Babita</h3>
+        <p>Location: Chennai, India</p>
+        <p>Specialization: Soil Science</p>
+        <p>Experience: 8 years</p>
+        <p class="email">agri2@example.com</p>
+      </div>
+
+      <div class="card">
+        <img src="https://media.istockphoto.com/id/1367068216/photo/indian-farmer-stock-photo.jpg?s=1024x1024&w=is&k=20&c=vPGVY5yHXwgq9aRFdqk9JBSb2okJIG54Z2HSLraasmk=" alt="Aaradhya">
+        <h3>Vijay Sharama</h3>
+        <p>Location: Guntur, India</p>
+        <p>Specialization: Soil Science</p>
+        <p>Experience: 5 years</p>
+        <p class="email">agri3@example.com</p>
+      </div>
+
+      <div class="card">
+        <img src="https://wallpapercave.com/wp/wp11941337.jpg" alt="Yamini">
+        <h3>Karan singh</h3>
+        <p>Location: Bangalore, India</p>
+        <p>Specialization: Horticulture</p>
+        <p>Experience: 12 years</p>
+        <p class="email">agri4@example.com</p>
+      </div>
+
+      <div class="card">
+        <img src="https://media.istockphoto.com/id/1316742957/photo/happy-indian-farmer-holding-sickle-and-paddy-crop-in-hand-concept-good-crop-yields-due-to.jpg?s=1024x1024&w=is&k=20&c=51s9TfPXC3BTAS-hBkS_Q8gOX7GxrryHxURYHqlSfkw=" alt="Vikram">
+        <h3>Vikram</h3>
+        <p>Location: Pune, India</p>
+        <p>Specialization: Irrigation</p>
+        <p>Experience: 15 years</p>
+        <p class="email">agri5@example.com</p>
+      </div>
+
+      <div class="card">
+        <img src="https://th.bing.com/th/id/OIP.xNEA_tkVOzyM2BULOzaFfQHaFj?w=262&h=197&c=7&r=0&o=7&cb=12&pid=1.7&rm=3" alt="Neha">
+        <h3>Sompal</h3>
+        <p>Location: Delhi, India</p>
+        <p>Specialization: Organic Farming</p>
+        <p>Experience: 7 years</p>
+        <p class="email">agri6@example.com</p>
+      </div>
+
+      <div class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.CkbXn_on9IWNDOCrykJr1QHaE0?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Arjun">
+        <h3>Arjun</h3>
+        <p>Location: Jaipur, India</p>
+        <p>Specialization: Fertilizer Tech</p>
+        <p>Experience: 6 years</p>
+        <p class="email">agri7@example.com</p>
+      </div>
+
+      <div class="card">
+        <img src="https://www.visualsstock.com/images/Low/5/AK61916.jpg" alt="Priya">
+        <h3>Prataap </h3>
+        <p>Location: Lucknow, India</p>
+        <p>Specialization: Plant Pathology</p>
+        <p>Experience: 9 years</p>
+        <p class="email">agri8@example.com</p>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

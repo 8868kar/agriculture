@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartAgro — Smart Agriculture for Farmers</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f9fff9;
+      color: #333;
+    }
+
+    nav.navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #2d6a4f;
+      padding: 15px 40px;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #b7e4c7;
+    }
+
+    #language-select {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      background: #b7e4c7;
+      font-weight: 600;
+      cursor: pointer;
+      color: #1b4332;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url('https://images.unsplash.com/photo-1600353067092-0a4d4b70d4ec?auto=format&fit=crop&w=1500&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    footer {
+      background: #2d6a4f;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">SmartAgro</div>
+    <ul class="nav-links">
+      <li><a href="#" id="nav-home">Home</a></li>
+      <li><a href="#" id="nav-crop">Crop Guide</a></li>
+      <li><a href="#" id="nav-purchase">Purchase</a></li>
+      <li><a href="#" id="nav-weather">Weather</a></li>
+      <li><a href="#" id="nav-faq">FAQs</a></li>
+    </ul>
+
+    <select id="language-select">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </nav>
+
+  <section class="hero">
+    <h1 id="hero-title">Empowering Farmers with Smart Agriculture</h1>
+    <p id="hero-desc">
+      SmartAgro helps farmers monitor crops, get weather updates, and make
+      better decisions for higher yields.
+    </p>
+  </section>
+
+  <footer>
+    <p id="footer-text">© 2025 SmartAgro. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Translations
+    const translations = {
+      en: {
+        home: "Home",
+        cropGuide: "Crop Guide",
+        purchase: "Purchase",
+        weather: "Weather",
+        agriculturists: "Agriculturists",
+        faq: "FAQs",
+        heroTitle: "Empowering Farmers with Smart Agriculture",
+        heroDesc:
+          "SmartAgro helps farmers monitor crops, get weather updates, and make better decisions for higher yields.",
+        footer: "© 2025 SmartAgro. All rights reserved."
+      },
+      hi: {
+        home: "होम",
+        cropGuide: "फसल मार्गदर्शिका",
+        purchase: "खरीदें",
+        weather: "मौसम",
+        agriculturists: "कृषि विशेषज्ञ",
+        faq: "सामान्य प्रश्न",
+        heroTitle: "स्मार्ट कृषि से किसानों को सशक्त बनाना",
+        heroDesc:
+          "SmartAgro किसानों को फसल की निगरानी, मौसम अपडेट और बेहतर निर्णय लेने में मदद करता है।",
+        footer: "© 2025 स्मार्टएग्रो. सर्वाधिकार सुरक्षित।"
+      }
+    };
+
+    const langSelect = document.getElementById("language-select");
+
+    function changeLanguage(lang) {
+      document.getElementById("nav-home").textContent = translations[lang].home;
+      document.getElementById("nav-crop").textContent = translations[lang].cropGuide;
+      document.getElementById("nav-purchase").textContent = translations[lang].purchase;
+      document.getElementById("nav-weather").textContent = translations[lang].weather;
+      document.getElementById("nav-faq").textContent = translations[lang].faq;
+      document.getElementById("nav-agriculturists").textContent = translations[lang].agriculturists;
+
+      document.getElementById("hero-title").textContent = translations[lang].heroTitle;
+      document.getElementById("hero-desc").textContent = translations[lang].heroDesc;
+      document.getElementById("footer-text").textContent = translations[lang].footer;
+
+      // Save preference
+      localStorage.setItem("selectedLang", lang);
+    }
+
+    langSelect.addEventListener("change", (e) => {
+      changeLanguage(e.target.value);
+    });
+
+    // Load saved language
+    window.addEventListener("load", () => {
+      const savedLang = localStorage.getItem("selectedLang") || "en";
+      langSelect.value = savedLang;
+      changeLanguage(savedLang);
+    });
+  </script>
+
+</body>
+</html>

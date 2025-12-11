@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Agro</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="main">
+      <div class="page1">
+        <video
+          src="./videoplayback (2).mp4"
+          autoplay
+          loop
+          infinite
+          muted
+        ></video>
+        <div class="page1-content">
+          <nav class="navbar">
+            <div class="logo">
+              <span>SmartAgro</span>
+            </div>
+            <ul class="nav-links">
+              <li><a href="./home.html" id="nav-home">Home</a></li>
+              <li><a href="./info.html" id="nav-crop">Crop Guide</a></li>
+              <li><a href="./purchase.html" id="nav-purchase">Purchase</a></li>
+              <li><a href="./weather.html" id="nav-weather">Weather</a></li>
+              <li><a href="reviews.html" id="nav-agriculturists">Agriculturists</a></li>
+              <li><a href="./faq.html" id="nav-faq">FAQs</a></li>
+            </ul>
+            <div class="col3">
+              <div class="cart">
+                <a href="cart.html"
+                  ><i class="fa-solid fa-cart-shopping"></i
+                ></a>
+              </div>
+              <div class="login">
+                <a href="./login.html"><i class="fa-solid fa-user"></i></a>
+              </div>
+            </div>
+            <select id="language-select">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+          </nav>
+          <div class="title">
+            <div class="content">
+              <h1 id="hero-title">Smart Agriculture for a Smarter Future</h1>
+              <p id="hero-desc">
+                Monitor, analyze, and improve your farm with data-driven
+                solutions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- seasons section -->
+    <section class="season">
+      <div class="season-container">
+        <div class="season-heading">
+          <h1 style="text-align: center; margin-bottom: 1rem" id="seasonTitle">
+            Seasons in India
+          </h1>
+        </div>
+        <div class="cards-container">
+          <div class="card">
+            <div class="card-image">
+              <img src="kharif.webp" alt="" />
+            </div>
+            <div class="card-title">
+              <p>Kharif</p>
+            </div>
+            <div class="card-btn">
+              <a href="kharif.html">Know More</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-image">
+              <img
+                src="https://th.bing.com/th/id/OIP.94PO2aS2QF43pRVKAPxTzwHaHa?o=7&cb=12rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt=""
+              />
+            </div>
+            <div class="card-title">
+              <p>Rabi</p>
+            </div>
+            <div class="card-btn">
+              <a href="rabi.html">Know More</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-image">
+              <img
+                src="https://cdn.shopify.com/s/files/1/1150/2764/files/3_1.jpg?v=1618389540"
+                alt=""
+              />
+            </div>
+            <div class="card-title">
+              <p>Zaid</p>
+            </div>
+            <div class="card-btn">
+              <a href="zaid.html">Know More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+      <div class="about-container">
+        <div class="about-text" data-aos="fade-right">
+          <h1 id="aboutTitle">About SmartAgro</h1>
+          <p id="aboutPara">
+            With SmartAgro, we aim to build a bridge between traditional farming
+            practices and modern technology. From weather updates and crop
+            guides to purchase solutions and expert support, we bring everything
+            in one platform for a smarter farming future.
+          </p>
+        </div>
+        <div class="about-image" data-aos="zoom-in">
+          <img src="farm.webp" alt="Smart Agriculture" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission / Vision -->
+    <section class="mission">
+      <h2 data-aos="fade-right" id="missionTitle">Our Mission & Vision</h2>
+      <div class="mission-cards">
+        <div class="card">
+          <i class="fa-solid fa-seedling"></i>
+          <h3 id="mission">Mission</h3>
+          <p id="missionPara">
+            To enhance agricultural productivity with sustainable and
+            data-driven solutions for farmers across the globe.
+          </p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-globe"></i>
+          <h3 id="visiont">Vision</h3>
+          <p id="visionPara">
+            A future where every farmer uses smart technology to grow crops
+            efficiently, sustainably, and profitably.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- Features Section -->
+    <section class="features">
+      <h2 data-aos="fade-right" id="featuresWhat">What We Offer</h2>
+      <div class="feature-cards">
+        <div class="f-card">
+          <i class="fa-solid fa-leaf"></i>
+          <h3 id="featureCrop">Crop Guide</h3>
+          <p>Get expert recommendations for growing healthy crops.</p>
+        </div>
+        <div class="f-card">
+          <i class="fa-solid fa-cloud-sun"></i>
+          <h3>Weather Updates</h3>
+          <p>Stay ahead with real-time weather forecasts for your farm.</p>
+        </div>
+        <div class="f-card">
+          <i class="fa-solid fa-store"></i>
+          <h3>Purchase</h3>
+          <p>Buy seeds, fertilizers, and equipment at the best prices.</p>
+        </div>
+        <div class="f-card">
+          <i class="fa-solid fa-users"></i>
+          <h3>Agriculturists</h3>
+          <p>Connect with experts for personalized farming advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why">
+      <h2>Why Choose SmartAgro?</h2>
+      <div class="why-container">
+        <div class="why-text">
+          <ul>
+            <li>
+              <i class="fa-solid fa-check"></i> Data-driven insights for better
+              decisions
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i> Easy-to-use platform for every
+              farmer
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i> Sustainable and eco-friendly
+              solutions
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i> Trusted by farmers across
+              regions
+            </li>
+          </ul>
+        </div>
+        <div class="why-img">
+          <img src="smart-farmer.webp" alt="Smart Farmer" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p id="footer-text">&copy; 2025 SmartAgro | All Rights Reserved</p>
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://instagram.com/h.a.r.s.h_sharma_"
+          ><i class="fa-brands fa-instagram"></i
+        ></a>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script src="home.js"></script>
+  </body>
+</html>

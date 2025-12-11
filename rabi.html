@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rabi Crops - Smart Agriculture</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #eef8f2, #f9fffa);
+      color: #1e293b;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background-color: #2e7d32;
+      color: #fff;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    header a:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .hero {
+      width: 100%;
+      height: 60vh;
+      background-image: url("https://agritimes.co.in/assets/images/unveiling-indias-top-rabi-crops-and-their-significance-english.jpeg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero h2 {
+      position: relative;
+      font-size: 2.8rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .content {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .intro p {
+      max-width: 800px;
+      margin: 10px auto;
+      color: #334155;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .crop-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .crop-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .crop-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .crop-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .crop-card .info {
+      padding: 14px;
+    }
+
+    .crop-card h3 {
+      color: #2e7d32;
+      margin-bottom: 8px;
+    }
+
+    .crop-card p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .tips {
+      background: #f0fdfa;
+      border-left: 5px solid #2e7d32;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 40px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      background: #2e7d32;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 20px;
+        flex-direction: column;
+      }
+      .hero h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Smart Agriculture</h1>
+    <a href="home.html">← Back to Home</a>
+  </header>
+
+  <section class="hero">
+    <h2>Rabi Crops (Winter Season)</h2>
+  </section>
+
+  <section class="content">
+    <div class="intro">
+      <h2>About Rabi Season</h2>
+      <p>
+        The Rabi season, also known as the winter cropping season, begins after the monsoon rains have ceased.
+        Sowing starts in October to December and harvesting occurs between March and April.
+        These crops thrive in cool and dry climates, with irrigation playing a crucial role in their growth.
+      </p>
+    </div>
+
+    <div class="crop-section">
+      <div class="crop-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQEqT7wlNjjFWRg8GmfFY_6Snq4sRkMxsz3w&s" alt="Wheat">
+        <div class="info">
+          <h3>Wheat</h3>
+          <p>Wheat is the main Rabi crop, requiring cool weather and moderate irrigation. It is a staple food grain cultivated across northern India.</p>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://agriculturepost.com/wp-content/uploads/2021/12/Mustard-production-expected-to-touch-record-110-lakh-tonnes-in-Rabi-season-COOIT.jpg" alt="Mustard">
+        <div class="info">
+          <h3>Mustard</h3>
+          <p>Mustard is an important oilseed crop that grows well in dry, cool climates. Its seeds are processed for cooking oil and condiments.</p>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://www.farmatma.in/wp-content/uploads/2019/05/barley-crop.jpg" alt="Barley">
+        <div class="info">
+          <h3>Barley</h3>
+          <p>Barley is a hardy grain crop that requires less water and is often used for food, beverages, and animal feed.</p>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://panseeds.in/wp-content/uploads/2023/02/Peas_mob.jpg" alt="Peas">
+        <div class="info">
+          <h3>Peas</h3>
+          <p>Green peas are a popular Rabi vegetable crop rich in protein and vitamins, grown in well-drained loamy soil during cool weather.</p>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://media.istockphoto.com/id/638538708/photo/woman-showing-chickpeas-in-close-up.jpg?s=612x612&w=0&k=20&c=ZAZ-5i5KuuteCEOZrrwQ3S30yh-ptUVwZ752-LG90cg=" alt="Chickpeas">
+        <div class="info">
+          <h3>Chickpeas (Gram)</h3>
+          <p>Chickpeas are widely grown pulse crops during Rabi season, requiring minimal water and providing excellent soil nitrogen enrichment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h3>🌾 Farming Tips for Rabi Season:</h3>
+      <ul>
+        <li>❄ Choose short-duration varieties to ensure timely harvesting before summer.</li>
+        <li>🚜 Prepare the soil properly with sufficient moisture before sowing.</li>
+        <li>💧 Ensure proper irrigation at critical growth stages like tillering and grain filling.</li>
+        <li>🌿 Use organic fertilizers and balanced nutrients for better yield.</li>
+        <li>🧑‍🌾 Weed regularly and protect crops from frost using mulch or light irrigation.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Smart Agriculture — Rabi Season Information Page
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaid Crops - Smart Agriculture</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #eefcf3, #fafffa);
+      color: #1e293b;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background-color: #228b22;
+      color: #fff;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    header a:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .hero {
+      width: 100%;
+      height: 60vh;
+      background-image: url("https://cdn.zeebiz.com/hindi/sites/default/files/2023/05/01/135526-zaid-crops.jpg?im=FitAndFill=(1200,900)");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero h2 {
+      position: relative;
+      font-size: 2.8rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .content {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .intro p {
+      max-width: 800px;
+      margin: 10px auto;
+      color: #334155;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .crop-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .crop-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .crop-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .crop-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .crop-card .info {
+      padding: 14px;
+    }
+
+    .crop-card h3 {
+      color: #228b22;
+      margin-bottom: 8px;
+    }
+
+    .crop-card p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .tips {
+      background: #f0fdfa;
+      border-left: 5px solid #228b22;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 40px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      background: #228b22;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 20px;
+        flex-direction: column;
+      }
+      .hero h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Smart Agriculture</h1>
+    <a href="home.html">← Back to Home</a>
+  </header>
+
+  <section class="hero">
+    <h2>Zaid Crops (Summer Season)</h2>
+  </section>
+
+  <section class="content">
+    <div class="intro">
+      <h2>About Zaid Season</h2>
+      <p>
+        The Zaid season is the short cropping period between the Rabi harvest and the Kharif sowing, usually from March to June.
+        These crops grow in warm, dry weather with sufficient irrigation. Farmers utilize this time to maximize land productivity
+        using short-duration crops that require less water and mature quickly.
+      </p>
+    </div>
+
+    <div class="crop-section">
+      <div class="crop-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvwyCAaSH1VvOGd8Cox2r4K89d_ZDjF5HJpg&s" alt="Watermelon">
+        <div class="info">
+          <h3>Watermelon</h3>
+          <p>Watermelon is a popular Zaid crop known for its high water content and refreshing taste. It grows well in sandy soil and hot climates with good irrigation.</p>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXZINXjELld0lxzcnDJCZPjDvjhQGGabl4IA&s" alt="Muskmelon">
+        <div class="info">
+          <h3>Muskmelon</h3>
+          <p>Muskmelons thrive in warm, dry weather and are rich in vitamins and minerals. They need well-drained sandy loam soil for healthy growth.</p>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpGbtQJ-r73d1DOyT3Gx8P2xWxp1KyMNWX2A&s" alt="Cucumber">
+        <div class="info">
+          <h3>Cucumber</h3>
+          <p>Cucumber is a fast-growing Zaid vegetable crop that requires regular irrigation. It’s widely grown for fresh consumption and salads.</p>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://www.apnikheti.com/upload/crops/5483idea99pumpkins2.jpg" alt="Pumpkin">
+        <div class="info">
+          <h3>Pumpkin</h3>
+          <p>Pumpkin is a nutritious vegetable crop that matures quickly and adapts well to summer temperatures with adequate water supply.</p>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThQfLVfBEk9_ELNg1K2yk9Txhlin8-U4Q-GQ&s" alt="Bitter Gourd">
+        <div class="info">
+          <h3>Bitter Gourd (Karela)</h3>
+          <p>Bitter gourd grows well in warm climates and is valued for its medicinal properties and use in Indian cuisine.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h3>🌞 Farming Tips for Zaid Season:</h3>
+      <ul>
+        <li>💧 Ensure regular irrigation as summer heat can dry soil quickly.</li>
+        <li>🌾 Choose short-duration crops like cucumber, melon, and fodder maize for maximum yield.</li>
+        <li>🪴 Use drip irrigation systems to optimize water use and improve crop growth.</li>
+        <li>🌿 Apply organic mulches to retain soil moisture and reduce temperature stress.</li>
+        <li>🧑‍🌾 Schedule sowing early in March to avoid high summer heat during flowering stages.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Smart Agriculture — Zaid Season Information Page
+  </footer>
+
+</body>
+</html>

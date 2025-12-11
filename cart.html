@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🛒 Your Cart | SmartAgro</title>
+
+  <style>
+    /* ======= Global Styles ======= */
+    body {    
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      color: #fff;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .cart-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #2e7d32;
+      border-bottom: 3px solid #a5d6a7;
+      padding-bottom: 12px;
+      margin-bottom: 25px;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    /* ======= Cart Items ======= */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding: 20px 0;
+      transition: background 0.3s;
+    }
+
+    .cart-item:hover {
+      background-color: #f1f8e9;
+    }
+
+    .cart-item img {
+      width: 110px;
+      border-radius: 12px;
+      border: 2px solid #c8e6c9;
+    }
+
+    .item-details {
+      flex: 1;
+      margin-left: 25px;
+      text-align: left;
+    }
+
+    .item-details h3 {
+      margin: 0;
+      color: #1b5e20;
+      font-size: 20px;
+    }
+
+    .item-details p {
+      margin: 5px 0;
+      color: #555;
+      font-size: 15px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+    }
+
+    .quantity input {
+      width: 60px;
+      text-align: center;
+      padding: 8px;
+      margin-left: 10px;
+      border: 1px solid #a5d6a7;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .remove-btn {
+      background: #ef5350;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      background: #d32f2f;
+      transform: scale(1.05);
+    }
+
+    /* ======= Total Section ======= */
+    .total-section {
+      text-align: right;
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #1b5e20;
+    }
+
+    .checkout-btn {
+      background: linear-gradient(135deg, #43a047, #2e7d32);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 17px;
+      float: right;
+      margin-top: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      transform: scale(1.05);
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 20px;
+      color: #757575;
+      margin-top: 40px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+  <header>🌾 AgriMart — Your Cart</header>
+
+  <div class="cart-container">
+    <h2>🛍 Cart Summary</h2>
+
+    <div id="cartItems"></div>
+
+    <div id="cartTotal" class="total-section"></div>
+
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+
+  <script>
+    // Demo cart data (you can later link this with product page using localStorage)
+    const cart = [
+      {
+        name: "Premium Basmati Rice Seeds",
+        price: 450,
+        quantity: 2,
+        img: "https://www.shutterstock.com/image-photo/macro-shot-rice-grain-on-260nw-2077778647.jpg"
+      },
+      {
+        name: "Organic Paddy Rice Seeds",
+        price: 520,
+        quantity: 1,
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYO6hJIU0nP2Jv7difbF5-v6esQym3V7cugQ&s"
+      }
+    ];
+
+    const cartItemsDiv = document.getElementById("cartItems");
+    const cartTotalDiv = document.getElementById("cartTotal");
+
+    function displayCart() {
+      cartItemsDiv.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = <p class="empty-msg">Your cart is empty 🛒</p>;
+        cartTotalDiv.innerHTML = "";
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        cartItemsDiv.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="item-details">
+              <h3>${item.name}</h3>
+              <p>Price: ₹${item.price} / kg</p>
+              <div class="quantity">
+                Quantity: <input type="number" min="1" value="${item.quantity}" onchange="updateQuantity(${index}, this.value)">
+              </div>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+      });
+
+      cartTotalDiv.innerHTML = `Total Amount: ₹${total}`;
+    }
+
+    function updateQuantity(index, newQty) {
+      cart[index].quantity = parseInt(newQty);
+      displayCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      displayCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+      } else {
+        alert("✅ Proceeding to checkout... Thank you for shopping with AgriMart!");
+      }
+    }
+
+    displayCart();
+  </script>
+</body>
+</html>

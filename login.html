@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartAgro Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #a8e063, #56ab2f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background: #fff;
+      padding: 60px 50px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      width: 480px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-container h1 {
+      color: #2e7d32;
+      margin-bottom: 20px;
+      font-size: 2.8rem;
+    }
+
+    .login-container p {
+      color: #555;
+      font-size: 1.2rem;
+      margin-bottom: 35px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 16px 18px;
+      font-size: 1.1rem;
+      border: 2px solid #c8e6c9;
+      border-radius: 12px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #66bb6a;
+      box-shadow: 0 0 10px rgba(102, 187, 106, 0.5);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(to right, #66bb6a, #43a047);
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(to right, #43a047, #2e7d32);
+      transform: scale(1.05);
+    }
+
+    .extra-links {
+      margin-top: 25px;
+      font-size: 1.1rem;
+    }
+
+    .extra-links a {
+      color: #388e3c;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .icon {
+      font-size: 55px;
+      color: #4caf50;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="icon">🌾</div>
+    <h1>Welcome Back</h1>
+    <p>Login to continue to <strong>SmartAgro</strong></p>
+
+    <div class="input-group">
+      <input type="email" id="email" placeholder="Enter your email" required />
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Enter your password" required />
+    </div>
+
+    <button class="login-btn" onclick="login()">Login</button>
+
+    <div class="extra-links">
+      <p><a href="#">Forgot Password?</a></p>
+      <p>Don’t have an account? <a href="#">Sign Up</a></p>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (email === "" || password === "") {
+        alert("⚠ Please fill in all fields before logging in!");
+      } else {
+        alert("✅ Login successful! Welcome to AgroFarm.");
+        // window.location.href = "home.html"; // redirect after login
+      }
+    }
+  </script>
+</body>
+</html>

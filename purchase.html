@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase — SmartAgro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f6f9f6;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #2e7d32, #66bb6a);
+      color: #fff;
+      padding: 15px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-bar input {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 20px;
+      width: 200px;
+    }
+
+    .category-filter {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .category-filter button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      margin: 5px;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .category-filter button:hover {
+      background: #388e3c;
+      transform: scale(1.05);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0 50px 50px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-info h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .product-info button {
+      background: #43a047;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .product-info button:hover {
+      background: #2e7d32;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2e7d32;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SmartAgro</h1>
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Search crops, seeds...">
+    </div>
+  </header>
+
+  <section class="category-filter">
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('crops')">Crops</button>
+    <button onclick="filterProducts('seeds')">Seeds</button>
+    <button onclick="filterProducts('tools')">Tools</button>
+    <button onclick="filterProducts('fertilizers')">Fertilizers</button>
+  </section>
+
+  <section class="products" id="productContainer">
+    <!-- Product Cards -->
+  </section>
+
+  <footer>© 2025 Smart Agriculture | All Rights Reserved</footer>
+
+  <script>
+    const products = [
+      { name: "Wheat Seeds", category: "seeds", price: "₹500 / 5kg", img: "https://tse3.mm.bing.net/th/id/OIP.GMYI69Q4g3Sbg29jawZcHgHaEg?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" },
+      { name: "Rice Crop", category: "crops", price: "₹1200 / 10kg", img: "https://media.istockphoto.com/photos/ripe-rice-in-the-field-of-farmland-picture-id622925154?k=20&m=622925154&s=612x612&w=0&h=hLtkpC3VdXeqWhblSowvPRu4XgsCwFW6JQM-Px2KzbY=" },
+      { name: "Organic Fertilizer", category: "fertilizers", price: "₹750 / bag", img: "https://media.istockphoto.com/photos/agriculture-picture-id606230424?k=20&m=606230424&s=612x612&w=0&h=jYkb4Ca0i0YrVNzkqxr3fSn7OqMAXzlQ9dxlqg-6wVg=" },
+      { name: "Corn Seeds", category: "seeds", price: "₹600 / 5kg", img: "https://img.freepik.com/premium-photo/corn-seed_57665-23924.jpg?w=2000" },
+      { name: "Tractor Tool Kit", category: "tools", price: "₹1500", img: "https://img1.exportersindia.com/product_images/bc-full/2022/10/9149623/tractor-tool-kit-1666334845-6594179.jpeg" },
+      { name: "Tomato Crop", category: "crops", price: "₹900 / 10kg", img: "https://plantix.net/en/library/assets/custom/crop-images/tomato.jpeg" },
+    ];
+
+    const container = document.getElementById("productContainer");
+
+    function displayProducts(list) {
+      container.innerHTML = "";
+      list.forEach(p => {
+        const card = `
+          <div class="product-card">
+            <img src="${p.img}" alt="${p.name}">
+            <div class="product-info">
+              <h3>${p.name}</h3>
+              <p>${p.price}</p>
+              <button onclick="addToCart('${p.name}')">Add to Cart</button>
+            </div>
+          </div>`;
+        container.innerHTML += card;
+      });
+    }
+
+    function filterProducts(category) {
+      if (category === "all") {
+        displayProducts(products);
+      } else {
+        const filtered = products.filter(p => p.category === category);
+        displayProducts(filtered);
+      }
+    }
+
+    function addToCart(name) {
+      alert(`${name} added to cart successfully! 🛒`);
+    }
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      const value = e.target.value.toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(value));
+      displayProducts(filtered);
+    });
+
+    // Initialize all products
+    displayProducts(products);
+  </script>
+</body>
+</html>

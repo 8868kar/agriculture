@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs - SmartAgro</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #e8f5e9, #f1f8e9);
+      margin: 0;
+      padding: 0;
+    }
+
+    .faq-container {
+      max-width: 1000px;
+      margin: 70px auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      font-size: 3rem;
+      margin-bottom: 40px;
+    }
+
+    .faq {
+      border-bottom: 1px solid #ddd;
+      padding: 20px 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .faq:hover {
+      background-color: #f9fff9;
+      transform: scale(1.01);
+    }
+
+    .faq-question {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #1b5e20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 15px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .faq.active .faq-answer {
+      display: block;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .faq-question::after {
+      content: "+";
+      font-size: 2rem;
+      color: #388e3c;
+    }
+
+    .faq.active .faq-question::after {
+      content: "-";
+    }
+  </style>
+</head>
+<body>
+  <div class="faq-container">
+    <h1>🌾 Frequently Asked Questions</h1>
+
+    <div class="faq">
+      <div class="faq-question">1. What types of seeds are available on SmartAgro?</div>
+      <div class="faq-answer">
+        We offer a wide variety of high-quality seeds including rice, wheat, maize, and vegetable seeds from trusted brands. Each seed packet undergoes quality testing to ensure high germination rates and better crop yields. You can filter seeds by crop type, season, and region for easier selection.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">2. How can I place an order for seeds?</div>
+      <div class="faq-answer">
+        You can easily place an order by selecting your desired product, adding it to the cart, and completing checkout. We provide multiple secure payment options including UPI, debit/credit card, and cash on delivery. Once your order is placed, you’ll receive regular updates about packaging, dispatch, and delivery.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">3. Are your seeds suitable for all soil types?</div>
+      <div class="faq-answer">
+        Our seed catalog provides detailed information about the soil type, weather conditions, and water requirements for each seed variety. While most of our seeds are hybrid and adaptive to various soil types, we recommend checking the description to ensure maximum growth and yield for your specific region.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">4. Do you provide fertilizers or pesticides along with seeds?</div>
+      <div class="faq-answer">
+        Yes, AgroFarm also offers a wide range of organic and chemical fertilizers, pesticides, and soil enhancers. Farmers can bundle these with seed orders for a complete crop package. We also provide expert guidance on the right quantity and timing of application to ensure safe and effective usage.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">5. How can I track my order?</div>
+      <div class="faq-answer">
+        Once your order is confirmed, you will receive a tracking ID via SMS or email. You can use this ID to monitor the live status of your shipment on our website. Additionally, our support team is available 24/7 to help with any order-related queries.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">6. Do you provide farming guidance or crop consultation?</div>
+      <div class="faq-answer">
+        Yes! AgroFarm provides free online crop consultation where our agricultural experts share best practices for sowing, irrigation, pest control, and harvesting. You can also access educational blogs, video tutorials, and regional weather forecasts to make informed decisions.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">7. What should I do if I receive damaged seeds or wrong products?</div>
+      <div class="faq-answer">
+        In case of damaged or incorrect delivery, you can raise a replacement or refund request within 7 days of receiving your order. Simply contact our support team or use the “My Orders” section on your profile. We ensure quick resolution and free return pickup.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-question">8. Is there any discount or membership program for regular farmers?</div>
+      <div class="faq-answer">
+        Absolutely! AgroFarm provides loyalty rewards and discount offers for frequent buyers. Registered farmers can also join our “Green Member Program” which includes free delivery, early access to new seeds, and seasonal discounts up to 20%.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const faqs = document.querySelectorAll(".faq");
+    faqs.forEach(faq => {
+      faq.addEventListener("click", () => {
+        faq.classList.toggle("active");
+      });
+    });
+  </script>
+</body>
+</html>
